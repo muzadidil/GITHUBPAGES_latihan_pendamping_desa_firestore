@@ -1,3 +1,8 @@
 *.log
 .firebase/
 .firebaserc
+
+# Data pribadi peserta (yang diunggah hanya nama & jenjang di peserta.js)
+*.xlsx
+# Gambar sumber 2 MB; yang dipakai situs adalah gambar.jpg
+gambar.png

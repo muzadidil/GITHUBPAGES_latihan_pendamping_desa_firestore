@@ -1,158 +1,163 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Try Out CAT Pengadaan TPP 2027</title>
-<style>
-:root{--bg:#eef2f7;--card:#fff;--tx:#1b2430;--mut:#5d6b7c;--pri:#1e5aa8;--ok:#2e9d5b;--wn:#f0b429;--bd:#d5dce6;--sel:#dbe8fa;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#18222f;--tx:#e6ebf2;--mut:#9aa8b9;--pri:#2f6fc4;--bd:#2c3a4c;--sel:#213a5c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1620;--card:#18222f;--tx:#e6ebf2;--mut:#9aa8b9;--pri:#2f6fc4;--bd:#2c3a4c;--sel:#213a5c;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri);z-index:10}
-[hidden]{display:none!important}
-.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pri);color:#fff;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
-.hd b{font-size:1.05rem}.hd small{opacity:.9;display:block}
-.tm{background:#fff;color:#1e5aa8;font-weight:700;font-size:1.15rem;padding:.25rem .7rem;border-radius:6px;font-variant-numeric:tabular-nums}
-.tm.low{background:#d93025;color:#fff}
-.wrap{max-width:1100px;margin:0 auto;padding:1rem}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1rem}
-h1{font-size:1.5rem;margin:.2rem 0 .6rem}h2{font-size:1.15rem;margin:.2rem 0 .6rem}
-.lv{display:grid;gap:.6rem;margin:.6rem 0}
-.lv label{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--bd);border-radius:8px;padding:.6rem .8rem;cursor:pointer}
-.lv label:has(input:checked){border-color:var(--pri);background:var(--sel)}
-.lv small{color:var(--mut);display:block}
-input[type=text]{width:100%;padding:.6rem;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;box-sizing:border-box}
-.btn{border:0;border-radius:8px;padding:.65rem 1.1rem;font:inherit;font-weight:600;cursor:pointer;background:var(--pri);color:#fff}
-.btn.g{background:var(--ok)}.btn.w{background:var(--wn);color:#222}.btn.o{background:transparent;color:var(--pri);border:1px solid var(--pri)}
-.btn:disabled{opacity:.45;cursor:default}
-.note{background:var(--sel);border-left:4px solid var(--pri);padding:.6rem .8rem;border-radius:6px;font-size:.92rem}
-.g2{display:grid;gap:1rem;grid-template-columns:1fr}
-@media(min-width:900px){.g2{grid-template-columns:1fr 300px;align-items:start}}
-.chip{display:inline-block;background:var(--sel);color:var(--pri);font-size:.78rem;font-weight:600;padding:.1rem .55rem;border-radius:99px}
-.qt{font-size:1.08rem;margin:.6rem 0 1rem}
-.op{display:flex;gap:.7rem;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:.65rem .8rem;margin-bottom:.5rem;font:inherit;cursor:pointer}
-.op b{min-width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;font-size:.85rem}
-.op.sel{border-color:var(--pri);background:var(--sel)}.op.sel b{background:var(--pri);color:#fff;border-color:var(--pri)}
-.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:1rem}
-.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:50vh;overflow-y:auto}
-.nums button{height:40px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
-.nums .a{background:var(--ok);color:#fff;border-color:var(--ok)}.nums .f{background:var(--wn);color:#222;border-color:var(--wn)}
-.nums .c{outline:3px solid var(--pri);outline-offset:1px}
-.lg{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin-top:.6rem}
-.lg i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:middle;margin-right:.25rem;border:1px solid var(--bd)}
-.sc{font-size:3rem;font-weight:800;color:var(--pri);line-height:1}
-table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:.4rem .5rem;border-bottom:1px solid var(--bd);text-align:left}
-details{border-bottom:1px solid var(--bd);padding:.5rem 0}summary{cursor:pointer}
-.ok{color:var(--ok);font-weight:600}.bad{color:#d93025;font-weight:600}
-.dis{max-width:1100px;margin:0 auto;padding:.5rem 1rem 1.5rem;text-align:center;font-size:.82rem;color:var(--mut)}
-.mut{color:var(--mut);font-size:.85rem}.tbl{overflow-x:auto}
-dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);max-width:90vw}
-</style></head><body>
+<title>Try Out Pendamping Desa · CAT TPP 2027</title>
+<meta name="description" content="Latihan CAT seleksi Tenaga Pendamping Profesional 2027 untuk PLD, PD, dan TAPM Kabupaten. 200 soal acak, langsung dikoreksi, lengkap dengan peringkat.">
+<meta name="theme-color" content="#1e5aa8">
+<link rel="canonical" href="https://muzadidil.github.io/GITHUBPAGES_latihan_pendamping_desa_firestore/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Try Out Pendamping Desa">
+<meta property="og:title" content="Try Out Pendamping Desa · CAT TPP 2027">
+<meta property="og:description" content="200 soal acak untuk PLD, PD, dan TAPM Kabupaten. Langsung dikoreksi, lengkap dengan peringkat. Ayo latihan!">
+<meta property="og:url" content="https://muzadidil.github.io/GITHUBPAGES_latihan_pendamping_desa_firestore/">
+<meta property="og:image" content="https://muzadidil.github.io/GITHUBPAGES_latihan_pendamping_desa_firestore/gambar.jpg">
+<meta property="og:image:secure_url" content="https://muzadidil.github.io/GITHUBPAGES_latihan_pendamping_desa_firestore/gambar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Try Out Pendamping Desa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Try Out Pendamping Desa · CAT TPP 2027">
+<meta name="twitter:description" content="200 soal acak untuk PLD, PD, dan TAPM Kabupaten. Langsung dikoreksi, lengkap dengan peringkat.">
+<meta name="twitter:image" content="https://muzadidil.github.io/GITHUBPAGES_latihan_pendamping_desa_firestore/gambar.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<noscript><p style="padding:16px">Aktifkan JavaScript untuk memakai try out ini.</p></noscript>
 
-<section id="start"><div class="wrap">
-<div class="card"><h1>Try Out CAT Pengadaan TPP 2027</h1>
-<p>Simulasi Computer Assisted Test (CAT) Pengadaan Tenaga Pendamping Profesional Kementerian Desa dan Pembangunan Daerah Tertinggal, dengan tampilan seperti CAT CPNS.</p>
-<div class="note"><b>Bukan aplikasi resmi pemerintah.</b> Try Out CAT Pengadaan TPP 2027 ini dibuat oleh Muzadidil Fuad untuk dipergunakan pembelajaran bersama.</div></div>
-<div class="card"><h2>Data Peserta</h2>
-<input type="text" id="nm" placeholder="Nama peserta" maxlength="40">
-<div class="mut">Nama dan nilai tampil di papan nilai yang bisa dilihat siapa saja yang membuka situs ini. Pakai nama panggilan.</div>
-<h2 style="margin-top:1rem">Pilih Jenjang</h2>
-<div class="lv">
-<label><input type="radio" name="lv" value="P" checked><span><b>Pendamping Lokal Desa (PLD)</b><small>Bertugas di tingkat Desa</small></span></label>
-<label><input type="radio" name="lv" value="D"><span><b>Pendamping Desa (PD)</b><small>Bertugas di tingkat Kecamatan</small></span></label>
-<label><input type="radio" name="lv" value="T"><span><b>TAPM Kabupaten</b><small>Tenaga Ahli Pemberdayaan Masyarakat, bertugas di tingkat Kabupaten</small></span></label></div>
-<ul id="info"></ul>
-<button class="btn" id="go">Mulai Try Out</button> <button class="btn o" id="rs" hidden>Lanjutkan Sesi Sebelumnya</button></div>
-<div class="card" id="board" hidden><h2>Papan Nilai</h2><div class="mut" id="bl"></div>
-<div class="tbl"><table id="bt"></table></div><p class="mut" id="bm"></p>
-<button class="btn o" id="br">Muat Ulang</button></div>
-</div></section>
+<!-- Beranda: peringkat -->
+<section id="peringkat" hidden>
+  <header class="hero"><img src="gambar.jpg" alt="Try Out Pendamping Desa" width="1200" height="675" fetchpriority="high"></header>
+  <div class="wrap">
+    <div class="card berjalan" id="berjalan" hidden>
+      <div><b>Ujianmu belum selesai</b><small id="berjalan-info"></small></div>
+      <a class="btn sm" href="#ujian">Lanjutkan</a>
+    </div>
+    <div class="card">
+      <h1>Peringkat</h1>
+      <p class="mut kecil">Nilai terbaik tiap peserta. Ketuk nama untuk melihat riwayatnya.</p>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Jenjang">
+        <button type="button" role="tab" data-l="P"><b>PLD</b><small>Lokal Desa</small></button>
+        <button type="button" role="tab" data-l="D"><b>PD</b><small>Pendamping Desa</small></button>
+        <button type="button" role="tab" data-l="T"><b>TAPM</b><small>Kabupaten</small></button>
+      </div>
+      <p class="ringkas" id="ringkas"></p>
+      <ol class="rank" id="rank"></ol>
+      <p class="mut kecil" id="rank-msg" role="status"></p>
+    </div>
+    <footer class="kaki"><b>Bukan aplikasi resmi pemerintah.</b> Dibuat oleh Muzadidil Fuad untuk belajar bersama. Soal bersifat latihan; selalu rujuk naskah regulasi resmi.</footer>
+  </div>
+  <div class="dock"><div class="dock-in"><a class="btn big" href="#mulai" id="ke-mulai">Mulai Try Out</a></div></div>
+</section>
 
-<section id="exam" hidden>
-<div class="hd"><div><b>CAT Pengadaan TPP 2027</b><small id="who"></small></div><div class="tm" id="tm">90:00</div></div>
-<div class="wrap"><div class="g2">
-<div class="card"><span class="chip" id="qc"></span> <span id="qn" style="float:right;color:var(--mut)"></span>
-<div class="qt" id="qt"></div><div id="opts"></div>
-<div class="bar"><button class="btn" id="pv">&laquo; Sebelumnya</button>
-<label class="btn w"><input type="checkbox" id="fl"> Ragu-ragu</label>
-<button class="btn" id="nx">Selanjutnya &raquo;</button></div></div>
-<div class="card"><h2>Daftar Soal</h2><div class="nums" id="nums"></div>
-<div class="lg"><span><i style="background:var(--ok)"></i>Dijawab</span><span><i style="background:var(--wn)"></i>Ragu-ragu</span><span><i></i>Belum</span></div>
-<button class="btn g" id="fin" style="width:100%;margin-top:1rem">Selesai Ujian</button></div>
-</div></div></section>
+<!-- Pilih jenjang dan nama -->
+<section id="mulai" hidden>
+  <header class="bar"><a class="back" href="#peringkat">‹ Peringkat</a><b>Mulai Try Out</b></header>
+  <div class="wrap">
+    <div class="card" id="lanjut" hidden>
+      <h2>Ujian masih berjalan</h2>
+      <p id="lanjut-info"></p>
+      <div class="dua"><button class="btn o" type="button" id="lanjut-stop">Akhiri &amp; simpan</button><a class="btn" href="#ujian">Lanjutkan</a></div>
+    </div>
+    <div id="baru">
+      <div class="card">
+        <h2><span class="num">1</span>Pilih jenjang</h2>
+        <div class="lv" id="lv">
+          <label><input type="radio" name="lv" value="P"><span><b>Pendamping Lokal Desa (PLD)</b><small>Bertugas di Desa</small></span><em data-n="P"></em></label>
+          <label><input type="radio" name="lv" value="D"><span><b>Pendamping Desa (PD)</b><small>Bertugas di kecamatan</small></span><em data-n="D"></em></label>
+          <label><input type="radio" name="lv" value="T"><span><b>TAPM Kabupaten</b><small>Tenaga Ahli Pemberdayaan Masyarakat</small></span><em data-n="T"></em></label>
+        </div>
+        <h2><span class="num">2</span><label for="nama">Pilih nama</label></h2>
+        <select id="nama"></select>
+        <p class="mut kecil" style="margin-top:8px">Nama tidak ada di daftar? Hubungi admin grup.</p>
+      </div>
+      <div class="card">
+        <h2>Aturan main</h2>
+        <ul class="aturan" id="aturan"></ul>
+        <label class="cek"><input type="checkbox" id="auto"> Langsung ke soal berikutnya bila jawaban benar</label>
+      </div>
+    </div>
+  </div>
+  <div class="dock" id="mulai-dock"><div class="dock-in"><button class="btn big" type="button" id="go" disabled>Mulai Ujian</button></div></div>
+</section>
 
-<section id="result" hidden><div class="wrap">
-<div class="card"><h1>Hasil Try Out</h1><p id="rwho"></p>
-<div class="sc" id="rsc"></div><p id="rsm"></p>
-<table id="rct"></table><p class="mut" id="rsave"></p></div>
-<div class="card"><h2>Pembahasan Jawaban</h2><div id="rv"></div></div>
-<button class="btn" id="ag">Kembali ke Awal</button>
-</div></section>
+<!-- Ujian -->
+<section id="ujian" hidden>
+  <header class="ubar">
+    <div><b id="u-nama"></b><small id="u-lv"></small></div>
+    <div class="tm" id="tm" role="timer" aria-label="Sisa waktu">60:00</div>
+    <div class="prog" aria-hidden="true"><i id="u-prog"></i></div>
+  </header>
+  <div class="wrap">
+    <div class="ustat">
+      <span class="ok">✓ <b id="u-benar">0</b> benar</span>
+      <span class="bad">✗ <b id="u-salah">0</b> salah</span>
+      <span>Sisa <b id="u-sisa">0</b></span>
+    </div>
+    <article class="card">
+      <div class="meta"><span class="chip" id="u-kat"></span><span class="mut kecil" id="u-no"></span></div>
+      <p class="qt" id="u-teks"></p>
+      <div id="u-ops"></div>
+      <div class="fb" id="u-fb" role="status" aria-live="polite" hidden></div>
+    </article>
+  </div>
+  <nav class="dock" aria-label="Navigasi soal"><div class="dock-in tiga">
+    <button class="btn o" type="button" id="u-prev" aria-label="Soal sebelumnya">‹</button>
+    <button class="btn o" type="button" id="u-daftar">Daftar <span id="u-daftar-n"></span></button>
+    <button class="btn" type="button" id="u-next">Selanjutnya</button>
+  </div></nav>
+</section>
 
-<footer class="dis">Try Out CAT Pengadaan TPP 2027 bukan aplikasi resmi pemerintah, dibuat oleh Muzadidil Fuad untuk dipergunakan pembelajaran bersama. Materi bersifat latihan; selalu rujuk naskah regulasi resmi.</footer>
+<!-- Hasil -->
+<section id="hasil" hidden>
+  <header class="bar"><a class="back" href="#peringkat">‹ Peringkat</a><b>Hasil Try Out</b></header>
+  <div class="wrap">
+    <div class="card utama">
+      <p class="mut" id="h-siapa"></p>
+      <div class="skor"><b id="h-nilai"></b><span>/100</span></div>
+      <p id="h-ringkas"></p>
+      <p class="mut kecil" id="h-waktu"></p>
+      <p class="simpan" id="h-simpan" role="status"></p>
+    </div>
+    <div class="card"><h2>Per materi</h2><div id="h-materi"></div></div>
+    <div class="card" id="h-lemah-box"><h2>Perlu dipelajari lagi</h2><ol class="lemah" id="h-lemah"></ol></div>
+    <div class="card">
+      <h2>Pembahasan <span class="mut kecil" id="h-bahas-n"></span></h2>
+      <label class="cek"><input type="checkbox" id="h-semua"> Tampilkan juga soal yang dijawab benar</label>
+      <div id="h-bahas"></div>
+    </div>
+  </div>
+  <div class="dock"><div class="dock-in"><a class="btn o" href="#peringkat">Peringkat</a><a class="btn" href="#mulai">Coba Lagi</a></div></div>
+</section>
 
-<dialog id="dg"><p id="dm"></p><div style="display:flex;gap:.5rem;justify-content:flex-end"><button class="btn o" id="dn">Batal</button><button class="btn g" id="dy">Ya, Selesai</button></div></dialog>
+<dialog class="sheet" id="daftar" aria-labelledby="daftar-judul">
+  <div class="sheet-head"><b id="daftar-judul">Daftar Soal</b><button class="x" type="button" data-tutup aria-label="Tutup">×</button></div>
+  <div class="lg"><span><i class="ok"></i>Benar</span><span><i class="bad"></i>Salah</span><span><i></i>Belum dijawab</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="dua"><button class="btn o" type="button" id="d-belum">Belum dijawab ›</button><button class="btn g" type="button" id="d-selesai">Selesai Ujian</button></div>
+</dialog>
 
-<script src="soal/tka.js"></script>
-<script src="soal/twk.js"></script>
-<script src="soal/desa-1.js"></script>
-<script src="soal/desa-2.js"></script>
-<script src="soal/desa-3.js"></script>
-<script src="soal/desa-4.js"></script>
-<script src="soal/desa-5.js"></script>
-<script>
-const KOMPOSISI={TKA:20,TWK:20,TEK:60},MIN=90,KEY="cat-tpp-2027",SKEY=KEY+"-sesi-v2",LV={P:"Pendamping Lokal Desa (PLD)",D:"Pendamping Desa (PD)",T:"TAPM Kabupaten"};
-// Soal ada di folder soal/: [jenjang, kategori, soal, "opsi|opsi|..."], opsi PERTAMA = jawaban benar.
-const Q=window.SOAL||[];
-const NAMA={TKA:"Kemampuan Akademik",TWK:"Wawasan Kebangsaan",TEK:"Teknis Pendampingan"};
-const komponen=q=>q[1].startsWith("TKA ")?"TKA":q[1].startsWith("TWK ")?"TWK":"TEK";
-const acak=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
-let S=null,iv=null,cb=null;
-const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
-const load=()=>{try{return JSON.parse(localStorage.getItem(SKEY))}catch(e){return null}};
-const clr=()=>{try{localStorage.removeItem(SKEY)}catch(e){}};
-const pool=l=>Q.map((q,i)=>i).filter(i=>Q[i][0].includes(l));
-function show(id){["start","exam","result"].forEach(s=>$("#"+s).hidden=s!==id);window.scrollTo(0,0)}
-function info(){const l=document.querySelector("input[name=lv]:checked").value,p=pool(l),per=Object.keys(KOMPOSISI).map(k=>[k,Math.min(KOMPOSISI[k],p.filter(i=>komponen(Q[i])===k).length)]);
-$("#info").innerHTML="<li><b>"+per.reduce((t,x)=>t+x[1],0)+" soal</b> diambil acak dari "+p.length+" soal untuk jenjang ini</li><li>Waktu pengerjaan: <b>"+MIN+" menit</b></li><li>Materi: "+per.map(x=>NAMA[x[0]]+" ("+x[1]+")").join(", ")+". Pembagian per materi adalah perkiraan untuk latihan</li><li>Jawaban benar bernilai 1, salah atau kosong bernilai 0 (nilai akhir skala 100)</li><li>Gunakan tombol Ragu-ragu untuk menandai soal yang ingin ditinjau ulang</li>"}
-function begin(){if(!$("#nm").value.trim()){$("#nm").focus();$("#nm").placeholder="Isi nama dulu";return}
-const l=document.querySelector("input[name=lv]:checked").value,p=pool(l),ids=[],o={};
-for(const k in KOMPOSISI)ids.push(...acak(p.filter(i=>komponen(Q[i])===k)).slice(0,KOMPOSISI[k]));
-ids.forEach(i=>o[i]=acak(Q[i][3].split("|").map((_,k)=>k)));
-S={n:$("#nm").value.trim()||"Peserta",l,ids,o,a:{},f:{},i:0,end:Date.now()+MIN*60000};save();start()}
-function start(){$("#who").textContent=S.n+" • "+LV[S.l];show("exam");render();clearInterval(iv);iv=setInterval(tick,1000);tick()}
-function tick(){const r=Math.max(0,S.end-Date.now()),s=Math.ceil(r/1000),t=$("#tm");
-t.textContent=pad(Math.floor(s/60))+":"+pad(s%60);t.classList.toggle("low",s<300);if(r<=0)finish()}
-function render(){const id=S.ids[S.i],q=Q[id];
-$("#qn").textContent="Soal "+(S.i+1)+" dari "+S.ids.length;$("#qc").textContent=q[1];$("#qt").textContent=q[2];
-const t=q[3].split("|");
-$("#opts").innerHTML=S.o[id].map((k,p)=>'<button class="op'+(S.a[id]===k?" sel":"")+'" data-k="'+k+'"><b>'+"ABCDE"[p]+"</b><span>"+t[k]+"</span></button>").join("");
-$("#fl").checked=!!S.f[id];$("#pv").disabled=S.i===0;$("#nx").disabled=S.i===S.ids.length-1;grid()}
-function grid(){$("#nums").innerHTML=S.ids.map((id,i)=>'<button data-i="'+i+'" class="'+(S.f[id]?"f":S.a[id]!==undefined?"a":"")+(i===S.i?" c":"")+'">'+(i+1)+"</button>").join("")}
-function go(i){S.i=i;save();render()}
-function ask(m,f){$("#dm").textContent=m;cb=f;$("#dg").showModal()}
-function finish(){if(!S)return;clearInterval(iv);clr();const rows={},km={},rv=[];let ok=0,bl=0;
-S.ids.forEach((id,n)=>{const q=Q[id],a=S.a[id],c=a===0,o=q[3].split("|"),huruf=k=>"ABCDE"[S.o[id].indexOf(k)]+". "+o[k],g=komponen(q);
-rows[q[1]]=rows[q[1]]||[0,0];rows[q[1]][1]++;km[g]=km[g]||[0,0];km[g][1]++;
-if(c){ok++;rows[q[1]][0]++;km[g][0]++}if(a===undefined)bl++;
-rv.push("<details><summary>"+(n+1)+". "+(c?'<span class="ok">Benar</span>':'<span class="bad">'+(a===undefined?"Kosong":"Salah")+"</span>")+" – "+q[2]+"</summary><p>Jawaban Anda: "+(a===undefined?"-":huruf(a))+"<br>Jawaban benar: <b>"+huruf(0)+"</b></p></details>")});
-const N=S.ids.length;$("#rwho").textContent=S.n+" • "+LV[S.l];$("#rsc").textContent=Math.round(ok/N*100);
-$("#rsm").innerHTML="Benar <b>"+ok+"</b> • Salah <b>"+(N-ok-bl)+"</b> • Kosong <b>"+bl+"</b> dari "+N+" soal";
-$("#rct").innerHTML="<tr><th>Materi</th><th>Benar</th><th>Soal</th></tr>"+Object.keys(km).map(k=>"<tr><td><b>"+NAMA[k]+"</b></td><td><b>"+km[k][0]+"</b></td><td><b>"+km[k][1]+"</b></td></tr>").join("")+"<tr><th>Kategori</th><th></th><th></th></tr>"+Object.keys(rows).map(k=>"<tr><td>"+k+"</td><td>"+rows[k][0]+"</td><td>"+rows[k][1]+"</td></tr>").join("");
-$("#rv").innerHTML=rv.join("");show("result");
-antre({id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),nama:S.n,jenjang:S.l,skor:Math.round(ok/N*100),benar:ok,salah:N-ok-bl,kosong:bl,total:N,durasi:Math.max(0,Math.min(MIN*60,Math.round((Date.now()-(S.end-MIN*60000))/1000))),kategori:rows});S=null}
-function antre(r){const k=KEY+"-antrean";try{const a=JSON.parse(localStorage.getItem(k))||[];a.push(r);localStorage.setItem(k,JSON.stringify(a.slice(-50)))}catch(e){}
-document.dispatchEvent(new CustomEvent("tryout:selesai",{detail:r.id}))}
-document.querySelectorAll("input[name=lv]").forEach(e=>e.onchange=info);info();
-$("#go").onclick=begin;$("#ag").onclick=()=>{show("start");chk()};
-$("#opts").onclick=e=>{const b=e.target.closest(".op");if(!b)return;S.a[S.ids[S.i]]=+b.dataset.k;save();render()};
-$("#nums").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
-$("#pv").onclick=()=>go(S.i-1);$("#nx").onclick=()=>go(S.i+1);
-$("#fl").onchange=e=>{S.f[S.ids[S.i]]=e.target.checked;save();grid()};
-$("#fin").onclick=()=>{const u=S.ids.filter(id=>S.a[id]===undefined).length;ask((u?"Masih ada "+u+" soal belum dijawab. ":"")+"Yakin ingin mengakhiri ujian?",finish)};
-$("#dn").onclick=()=>$("#dg").close();$("#dy").onclick=()=>{$("#dg").close();cb&&cb()};
-function chk(){const s=load();$("#rs").hidden=!(s&&s.end>Date.now())}
-$("#rs").onclick=()=>{S=load();if(S)start()};chk();
-</script>
-<script type="module" src="db.js"></script></body></html>
+<dialog class="pop" id="konfirmasi">
+  <p id="k-pesan"></p>
+  <div class="dua"><button class="btn o" type="button" data-tutup>Batal</button><button class="btn g" type="button" id="k-ya">Ya</button></div>
+</dialog>
+
+<script src="peserta.js?v=3"></script>
+<script src="soal/tka.js?v=3"></script>
+<script src="soal/twk.js?v=3"></script>
+<script src="soal/desa-1.js?v=3"></script>
+<script src="soal/desa-2.js?v=3"></script>
+<script src="soal/desa-3.js?v=3"></script>
+<script src="soal/desa-4.js?v=3"></script>
+<script src="soal/desa-5.js?v=3"></script>
+<script type="module" src="app.js?v=3"></script>
+</body>
+</html>
