@@ -73,6 +73,8 @@ let pilihan = baca(KUNCI.pilih, {}); // { l, pid } terakhir di perangkat ini
 let tab = baca(KUNCI.tab) || pilihan.l || "P";
 let detak = null;
 let lanjutOtomatis = null;
+const terbuka = new Set(); // id peserta yang riwayatnya sedang dibuka
+const riwayatTersimpan = new Map();
 let aksiKonfirmasi = null;
 
 const sesiAktif = () => Boolean(S && S.akhir > Date.now());
@@ -140,6 +142,7 @@ function barisNilai(o) {
     h("span", { class: "who" }, h("b", { text: o.nama }), h("small", { text: `${d.percobaan} kali · terakhir ${d.terakhir}` })),
     h("span", { class: "val" }, h("b", { text: d.skor }), h("small", { text: `${d.benar}/${d.total} benar` })));
   li.append(tombol);
+  if (terbuka.has(o.id)) tampilRiwayat(li, tombol, o); // tetap terbuka saat daftar diperbarui
   return li;
 }
 
@@ -150,26 +153,39 @@ function barisBelum(o) {
       h("span", { class: "val" }, h("b", { text: "–" }))));
 }
 
-async function riwayat(li, tombol, o) {
+function riwayat(li, tombol, o) {
   const ada = li.querySelector(".riwayat");
   if (ada) {
     ada.remove();
+    terbuka.delete(o.id);
     tombol.setAttribute("aria-expanded", "false");
     return;
   }
+  terbuka.add(o.id);
+  tampilRiwayat(li, tombol, o);
+}
+
+async function tampilRiwayat(li, tombol, o) {
   tombol.setAttribute("aria-expanded", "true");
-  const kotak = h("div", { class: "riwayat" }, h("p", { class: "mut", text: "Memuat riwayat…" }));
+  const kotak = h("div", { class: "riwayat" });
   li.append(kotak);
-  try {
-    const daftar = await ambilRiwayat(o.id);
+  const isi = (daftar) => {
     const t = o.d;
     kotak.replaceChildren(h("div", {},
       h("p", {}, "Terbaik: ", h("b", { text: `${t.skor}` }), ` (${t.benar}/${t.total} benar, ${Math.round(t.durasi / 60)} menit)`),
       h("table", {}, h("tbody", {}, ...daftar.slice(0, 10).map((r) => h("tr", {},
         h("td", { text: tanggal(r.at) }), h("td", { text: `${r.benar}/${r.total} · ${Math.round(r.durasi / 60)} mnt` }), h("td", {}, h("b", { text: r.skor })))))),
       daftar.length > 10 ? h("p", { class: "mut", text: `+${daftar.length - 10} percobaan lain` }) : null));
+  };
+  if (riwayatTersimpan.has(o.id)) isi(riwayatTersimpan.get(o.id));
+  else kotak.append(h("p", { class: "mut", text: "Memuat riwayat…" }));
+  try {
+    const daftar = await ambilRiwayat(o.id);
+    riwayatTersimpan.set(o.id, daftar);
+    if (kotak.isConnected) isi(daftar);
   } catch {
-    kotak.replaceChildren(h("p", { class: "mut", text: "Riwayat belum bisa dimuat. Periksa koneksi internet." }));
+    if (kotak.isConnected && !riwayatTersimpan.has(o.id))
+      kotak.replaceChildren(h("p", { class: "mut", text: "Riwayat belum bisa dimuat. Periksa koneksi internet." }));
   }
 }
 
@@ -183,11 +199,12 @@ async function muatPeringkat() {
   try {
     await kirimAntrean();
     const data = await ambilPeringkat();
+    const berubah = JSON.stringify(data) !== JSON.stringify(peringkat?.data);
     peringkat = { waktu: Date.now(), data };
     simpan(KUNCI.cache, peringkat);
     const antre = jumlahAntrean();
     pesan.textContent = antre ? `${antre} nilai dari perangkat ini menunggu dikirim.` : "";
-    if (document.body.dataset.layar === "peringkat") gambarPeringkat();
+    if (berubah && document.body.dataset.layar === "peringkat") gambarPeringkat();
   } catch (e) {
     console.warn("Peringkat gagal dimuat:", e);
     pesan.textContent = peringkat
