@@ -1,7 +1,7 @@
 # Latihan CAT Pendamping Desa (TPP 2027)
 
 Latihan ujian untuk belajar bersama teman-teman. **Bukan aplikasi resmi pemerintah.**
-Halaman soal dibuat oleh **ITONG Go_nDESO**; di sini ditambah penyimpanan nilai dan papan nilai dengan Cloud Firestore.
+Dibuat oleh **Muzadidil Fuad**. Nilai disimpan dan ditampilkan di papan nilai dengan Cloud Firestore.
 
 Situs: https://muzadidil.github.io/GITHUBPAGES_latihan_pendamping_desa_firestore/
 
