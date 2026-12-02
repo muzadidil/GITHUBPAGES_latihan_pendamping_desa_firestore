@@ -1,4 +1,4 @@
 {
-  "firestore": { "rules": "firestore.rules" },
+  "firestore": { "location": "asia-southeast2", "rules": "firestore.rules" },
   "emulators": { "firestore": { "port": 8085 } }
 }

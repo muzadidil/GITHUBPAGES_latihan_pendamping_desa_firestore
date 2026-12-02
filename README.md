@@ -5,27 +5,34 @@ Dibuat oleh **Muzadidil Fuad**. Nilai disimpan dan ditampilkan di papan nilai de
 
 Situs: https://muzadidil.github.io/GITHUBPAGES_latihan_pendamping_desa_firestore/
 
-## Mengaktifkan penyimpanan
+## Format latihan
 
-1. Buka https://console.firebase.google.com lalu buat project (Google Analytics tidak perlu).
-2. Menu **Firestore Database** > **Create database**, lokasi `asia-southeast2` (Jakarta), mode **production**.
-3. Tab **Rules**: ganti seluruh isinya dengan isi `firestore.rules`, lalu **Publish**.
-4. **Project settings** > **Your apps** > ikon Web `</>` > daftarkan aplikasi.
-5. Salin nilai `apiKey`, `authDomain`, `projectId`, `appId` ke `firebase-config.js`.
-6. Simpan perubahan: `git commit -am "Isi konfigurasi Firebase"` lalu `git push`.
+- 100 soal, 90 menit, sesuai *Petunjuk dan Tata Cara Peserta Seleksi TPP TA 2027*.
+- Diambil acak: Kemampuan Akademik 20, Wawasan Kebangsaan 20, Teknis Pendampingan 60. Pembagian ini perkiraan; panitia tidak mengumumkannya.
+- Urutan pilihan jawaban diacak setiap ujian.
 
-Selama `firebase-config.js` masih kosong, latihan tetap bisa dipakai, hanya tanpa papan nilai.
+## Database
 
-## Menambah soal
+Firebase project `latihan-pendamping-desa`, Firestore di `asia-southeast2` (Jakarta), koleksi `hasil`.
+Setelah mengubah `firestore.rules`: `firebase deploy --only firestore:rules --project latihan-pendamping-desa`.
 
-Soal ada di `index.html`, di dalam `const Q=[ ... ]`. Satu baris per soal:
+## Menambah atau membetulkan soal
+
+Soal ada di folder `soal/`. Satu baris per soal:
 
 ```js
-["PDT","Kategori","Teks soal","Opsi A|Opsi B|Opsi C|Opsi D|Opsi E",0],
+["PDT","Kategori","Teks soal","Jawaban benar|Pengecoh|Pengecoh|Pengecoh|Pengecoh"],
 ```
 
+- **Pilihan pertama selalu jawaban benar.** Aplikasi yang mengacak posisinya.
+- Jangan memakai pilihan seperti "semua benar" atau "A dan B benar", karena urutannya diacak.
 - Huruf pertama menandai jenjang: `P` = PLD, `D` = PD, `T` = TAPM. `PDT` berarti untuk semuanya.
-- Angka terakhir adalah posisi jawaban benar: `0` = A, `1` = B, dan seterusnya.
+- Kategori berawalan `TKA ` atau `TWK ` masuk materi tersebut; selain itu masuk Teknis Pendampingan.
+- Jangan lebih dari 30 kategori (dibatasi `firestore.rules`).
+
+## Sumber soal teknis
+
+UU 6/2014 dan UU 3/2024; PP 16/2026; PP 11/2021; Permendesa PDT 3/2025; Kepmendesa PDT 294/2025; Permendesa PDT 16/2025; dan pengetahuan umum. Soal disusun untuk latihan dan belum ditinjau ahli: bila ada kunci yang meragukan, cek naskah aslinya.
 
 ## Hal yang perlu diketahui
 

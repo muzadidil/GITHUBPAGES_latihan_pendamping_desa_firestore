@@ -21,7 +21,7 @@ service cloud.firestore {
         && d.benar + d.salah + d.kosong == d.total
         && angka(d.skor, 0, 100)
         && angka(d.durasi, 0, 10800)
-        && d.kategori is map && d.kategori.size() <= 20
+        && d.kategori is map && d.kategori.size() <= 30
         && d.at == request.time;
     }
 
