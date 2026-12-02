@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Siapa pun boleh membaca dan menambah hasil; tidak ada yang boleh mengubah atau menghapus.
+    match /hasil/{id} {
+      allow get: if true;
+      allow list: if request.query.limit <= 300;
+      allow create: if valid(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    function valid(d) {
+      let kolom = ['nama', 'jenjang', 'skor', 'benar', 'salah', 'kosong', 'total', 'durasi', 'kategori', 'at'];
+      return d.keys().hasAll(kolom) && d.keys().hasOnly(kolom)
+        && d.nama is string && d.nama.size() > 0 && d.nama.size() <= 40
+        && d.jenjang in ['P', 'D', 'T']
+        && angka(d.total, 1, 200)
+        && angka(d.benar, 0, d.total)
+        && angka(d.salah, 0, d.total)
+        && angka(d.kosong, 0, d.total)
+        && d.benar + d.salah + d.kosong == d.total
+        && angka(d.skor, 0, 100)
+        && angka(d.durasi, 0, 10800)
+        && d.kategori is map && d.kategori.size() <= 20
+        && d.at == request.time;
+    }
+
+    function angka(x, min, max) {
+      return x is int && x >= min && x <= max;
+    }
+  }
+}

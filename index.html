@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try Out CAT Pengadaan TPP 2027</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--tx:#1b2430;--mut:#5d6b7c;--pri:#1e5aa8;--ok:#2e9d5b;--wn:#f0b429;--bd:#d5dce6;--sel:#dbe8fa;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#18222f;--tx:#e6ebf2;--mut:#9aa8b9;--pri:#2f6fc4;--bd:#2c3a4c;--sel:#213a5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1620;--card:#18222f;--tx:#e6ebf2;--mut:#9aa8b9;--pri:#2f6fc4;--bd:#2c3a4c;--sel:#213a5c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri);z-index:10}
+[hidden]{display:none!important}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pri);color:#fff;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.hd b{font-size:1.05rem}.hd small{opacity:.9;display:block}
+.tm{background:#fff;color:#1e5aa8;font-weight:700;font-size:1.15rem;padding:.25rem .7rem;border-radius:6px;font-variant-numeric:tabular-nums}
+.tm.low{background:#d93025;color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:1rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1rem}
+h1{font-size:1.5rem;margin:.2rem 0 .6rem}h2{font-size:1.15rem;margin:.2rem 0 .6rem}
+.lv{display:grid;gap:.6rem;margin:.6rem 0}
+.lv label{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--bd);border-radius:8px;padding:.6rem .8rem;cursor:pointer}
+.lv label:has(input:checked){border-color:var(--pri);background:var(--sel)}
+.lv small{color:var(--mut);display:block}
+input[type=text]{width:100%;padding:.6rem;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;box-sizing:border-box}
+.btn{border:0;border-radius:8px;padding:.65rem 1.1rem;font:inherit;font-weight:600;cursor:pointer;background:var(--pri);color:#fff}
+.btn.g{background:var(--ok)}.btn.w{background:var(--wn);color:#222}.btn.o{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.btn:disabled{opacity:.45;cursor:default}
+.note{background:var(--sel);border-left:4px solid var(--pri);padding:.6rem .8rem;border-radius:6px;font-size:.92rem}
+.g2{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:900px){.g2{grid-template-columns:1fr 300px;align-items:start}}
+.chip{display:inline-block;background:var(--sel);color:var(--pri);font-size:.78rem;font-weight:600;padding:.1rem .55rem;border-radius:99px}
+.qt{font-size:1.08rem;margin:.6rem 0 1rem}
+.op{display:flex;gap:.7rem;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:.65rem .8rem;margin-bottom:.5rem;font:inherit;cursor:pointer}
+.op b{min-width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;font-size:.85rem}
+.op.sel{border-color:var(--pri);background:var(--sel)}.op.sel b{background:var(--pri);color:#fff;border-color:var(--pri)}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:1rem}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:50vh;overflow-y:auto}
+.nums button{height:40px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.nums .a{background:var(--ok);color:#fff;border-color:var(--ok)}.nums .f{background:var(--wn);color:#222;border-color:var(--wn)}
+.nums .c{outline:3px solid var(--pri);outline-offset:1px}
+.lg{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin-top:.6rem}
+.lg i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:middle;margin-right:.25rem;border:1px solid var(--bd)}
+.sc{font-size:3rem;font-weight:800;color:var(--pri);line-height:1}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:.4rem .5rem;border-bottom:1px solid var(--bd);text-align:left}
+details{border-bottom:1px solid var(--bd);padding:.5rem 0}summary{cursor:pointer}
+.ok{color:var(--ok);font-weight:600}.bad{color:#d93025;font-weight:600}
+.dis{max-width:1100px;margin:0 auto;padding:.5rem 1rem 1.5rem;text-align:center;font-size:.82rem;color:var(--mut)}
+.mut{color:var(--mut);font-size:.85rem}.tbl{overflow-x:auto}
+dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);max-width:90vw}
+</style></head><body>
+
+<section id="start"><div class="wrap">
+<div class="card"><h1>Try Out CAT Pengadaan TPP 2027</h1>
+<p>Simulasi Computer Assisted Test (CAT) Pengadaan Tenaga Pendamping Profesional Kementerian Desa dan Pembangunan Daerah Tertinggal, dengan tampilan seperti CAT CPNS.</p>
+<div class="note"><b>Bukan aplikasi resmi pemerintah.</b> Try Out CAT Pengadaan TPP 2027 ini dibuat oleh ITONG Go_nDESO untuk dipergunakan pembelajaran bersama.</div></div>
+<div class="card"><h2>Data Peserta</h2>
+<input type="text" id="nm" placeholder="Nama peserta" maxlength="40">
+<div class="mut">Nama dan nilai tampil di papan nilai yang bisa dilihat siapa saja yang membuka situs ini. Pakai nama panggilan.</div>
+<h2 style="margin-top:1rem">Pilih Jenjang</h2>
+<div class="lv">
+<label><input type="radio" name="lv" value="P" checked><span><b>Pendamping Lokal Desa (PLD)</b><small>Bertugas di tingkat Desa</small></span></label>
+<label><input type="radio" name="lv" value="D"><span><b>Pendamping Desa (PD)</b><small>Bertugas di tingkat Kecamatan</small></span></label>
+<label><input type="radio" name="lv" value="T"><span><b>TAPM Kabupaten</b><small>Tenaga Ahli Pemberdayaan Masyarakat, bertugas di tingkat Kabupaten</small></span></label></div>
+<ul id="info"></ul>
+<button class="btn" id="go">Mulai Try Out</button> <button class="btn o" id="rs" hidden>Lanjutkan Sesi Sebelumnya</button></div>
+<div class="card" id="board" hidden><h2>Papan Nilai</h2><div class="mut" id="bl"></div>
+<div class="tbl"><table id="bt"></table></div><p class="mut" id="bm"></p>
+<button class="btn o" id="br">Muat Ulang</button></div>
+</div></section>
+
+<section id="exam" hidden>
+<div class="hd"><div><b>CAT Pengadaan TPP 2027</b><small id="who"></small></div><div class="tm" id="tm">180:00</div></div>
+<div class="wrap"><div class="g2">
+<div class="card"><span class="chip" id="qc"></span> <span id="qn" style="float:right;color:var(--mut)"></span>
+<div class="qt" id="qt"></div><div id="opts"></div>
+<div class="bar"><button class="btn" id="pv">&laquo; Sebelumnya</button>
+<label class="btn w"><input type="checkbox" id="fl"> Ragu-ragu</label>
+<button class="btn" id="nx">Selanjutnya &raquo;</button></div></div>
+<div class="card"><h2>Daftar Soal</h2><div class="nums" id="nums"></div>
+<div class="lg"><span><i style="background:var(--ok)"></i>Dijawab</span><span><i style="background:var(--wn)"></i>Ragu-ragu</span><span><i></i>Belum</span></div>
+<button class="btn g" id="fin" style="width:100%;margin-top:1rem">Selesai Ujian</button></div>
+</div></div></section>
+
+<section id="result" hidden><div class="wrap">
+<div class="card"><h1>Hasil Try Out</h1><p id="rwho"></p>
+<div class="sc" id="rsc"></div><p id="rsm"></p>
+<table id="rct"></table><p class="mut" id="rsave"></p></div>
+<div class="card"><h2>Pembahasan Jawaban</h2><div id="rv"></div></div>
+<button class="btn" id="ag">Kembali ke Awal</button>
+</div></section>
+
+<footer class="dis">Try Out CAT Pengadaan TPP 2027 bukan aplikasi resmi pemerintah, dibuat oleh ITONG Go_nDESO untuk dipergunakan pembelajaran bersama. Materi bersifat latihan; selalu rujuk naskah regulasi resmi.</footer>
+
+<dialog id="dg"><p id="dm"></p><div style="display:flex;gap:.5rem;justify-content:flex-end"><button class="btn o" id="dn">Batal</button><button class="btn g" id="dy">Ya, Selesai</button></div></dialog>
+
+<script>
+const TARGET=200,MIN=180,KEY="cat-tpp-2027",LV={P:"Pendamping Lokal Desa (PLD)",D:"Pendamping Desa (PD)",T:"TAPM Kabupaten"};
+// [jenjang, kategori, soal, opsi (dipisah |), indeks jawaban benar]
+const Q=[
+["PDT","UU Desa","Undang-Undang yang menjadi dasar pengaturan Desa adalah…","UU 23/2014|UU 6/2014|UU 12/2011|UU 25/1992|UU 32/2004",1],
+["PDT","UU Desa","Perubahan kedua UU Desa ditetapkan melalui…","UU 6/2023|UU 3/2024|PP 11/2019|PP 47/2015|UU 23/2014",1],
+["PDT","UU Desa","Setelah UU 3/2024, masa jabatan kepala desa adalah… (paling banyak dua kali masa jabatan)","6 tahun|8 tahun|5 tahun|10 tahun|4 tahun",1],
+["PDT","UU Desa","Asas pengaturan Desa yang berarti pengakuan terhadap hak asal usul disebut…","Subsidiaritas|Rekognisi|Keberagaman|Kebersamaan|Partisipasi",1],
+["PDT","UU Desa","Kewenangan Desa meliputi hal berikut, KECUALI…","hak asal usul|kewenangan lokal berskala Desa|tugas pembantuan|kewenangan lain sesuai peraturan perundang-undangan|kewenangan menetapkan APBN",4],
+["PDT","UU Desa","Kepala desa terpilih dilantik oleh…","Bupati/Wali Kota|Camat|Gubernur|Ketua BPD|Menteri Desa",0],
+["PDT","Pemerintahan Desa","Peraturan Desa ditetapkan Kepala Desa setelah dibahas dan disepakati bersama…","Camat|BPD|Bupati|DPRD|Kader desa",1],
+["PDT","Pemerintahan Desa","Forum permusyawaratan antara BPD, Pemerintah Desa, dan unsur masyarakat disebut…","Rapat anggota|Musyawarah Desa|Musrenbang|Rembuk warga|Rakorcam",1],
+["PDT","Pemerintahan Desa","Perangkat Desa diangkat Kepala Desa setelah dikonsultasikan dengan…","Bupati|Camat|Gubernur|BPD|Menteri Desa",1],
+["PDT","Pemerintahan Desa","Perangkat Desa terdiri atas…","sekretariat desa, pelaksana kewilayahan, pelaksana teknis|BPD, LPM, PKK|kaur, kasi, camat|sekdes, bendahara, BPD|RT, RW, kader",0],
+["P","Pemerintahan Desa","Lembaga yang mewakili penduduk Desa berdasarkan keterwakilan wilayah dan ditetapkan secara demokratis adalah…","BPD|LPM|PKK|Karang Taruna|BUM Desa",0],
+["P","Pemerintahan Desa","Hal berikut wajib dibahas dalam Musyawarah Desa, KECUALI…","penataan Desa|perencanaan Desa|kerja sama Desa|pembentukan BUM Desa|penetapan tarif pajak nasional",4],
+["PDT","Keuangan Desa","Dana Desa bersumber dari…","APBD kabupaten|APBN|APBD provinsi|PAD|CSR",1],
+["PDT","Keuangan Desa","APBDes ditetapkan dengan…","Keputusan Bupati|Peraturan Desa|SK Camat|Perbup|Perda",1],
+["PDT","Keuangan Desa","Pemegang kekuasaan pengelolaan keuangan Desa adalah…","Sekretaris Desa|Kepala Desa|Bendahara|Ketua BPD|Camat",1],
+["PDT","Keuangan Desa","Tahun anggaran APBDes dimulai dan berakhir pada…","1 Januari – 31 Desember|1 April – 31 Maret|1 Juli – 30 Juni|1 Oktober – 30 September|sesuai kebutuhan desa",0],
+["DT","Keuangan Desa","Pedoman pengelolaan keuangan Desa diatur dalam…","Permendagri 20/2018|Permendagri 114/2014|Permendesa 3/2015|PP 11/2021|Permenkop 9/2025",0],
+["DT","Keuangan Desa","Alokasi Dana Desa paling sedikit … dari dana perimbangan kabupaten/kota setelah dikurangi DAK","5%|10%|15%|20%|30%",1],
+["T","Keuangan Desa","PP yang mengatur Dana Desa yang bersumber dari APBN adalah…","PP 60/2014|PP 43/2014|PP 11/2021|PP 11/2019|PP 7/2021",0],
+["PDT","BUM Desa","Dasar hukum utama BUM Desa adalah…","PP 11/2021|PP 43/2014|PP 60/2014|Perpres 82/2026|Permendagri 20/2018",0],
+["PDT","BUM Desa","Organ BUM Desa menurut PP 11/2021 adalah…","Penasihat, Pelaksana Operasional, Pengawas|Ketua, Sekretaris, Bendahara|Pengurus, Pengawas, Anggota|Direksi, Komisaris, RUPS|BPD, Kades, Camat",0],
+["PDT","BUM Desa","Menurut PP 11/2021, BUM Desa berstatus…","badan hukum|badan usaha tanpa status|unit dinas|yayasan|koperasi",0],
+["DT","BUM Desa","BUM Desa Bersama dibentuk oleh…","dua desa atau lebih|satu desa|kecamatan|kabupaten|provinsi",0],
+["PDT","Pendampingan","Pendamping profesional yang bertugas di tingkat Desa adalah…","PLD|PD|TAPM|Camat|Bupati",0],
+["PDT","Pendampingan","Pendamping Desa (PD) bertugas pada tingkat…","Desa|Kecamatan|Kabupaten|Provinsi|Pusat",1],
+["PDT","Pendampingan","TAPM bertugas pada tingkat…","Desa|Kecamatan|Kabupaten|Provinsi|Pusat",2],
+["DT","Pendampingan","Peraturan Kemendesa PDTT tentang Pendampingan Desa yang terbit tahun 2015 adalah…","Permendesa 3/2015|Permendesa 1/2015|Permendesa 2/2016|Permendesa 21/2020|Permendagri 114/2014",0],
+["T","Pendampingan","Permendesa 21/2020 mengatur tentang…","Pedoman Umum Pembangunan Desa dan Pemberdayaan Masyarakat Desa|Pendampingan Desa|Prioritas Dana Desa 2021|Indeks Desa Membangun|BUM Desa",0],
+["PDT","Pembangunan Desa","SDGs Desa terdiri atas … tujuan","17|18|15|16|20",1],
+["PDT","Pembangunan Desa","Dokumen perencanaan Desa untuk jangka waktu satu tahun adalah…","RPJM Desa|RKP Desa|APBDes|RPJMN|Renstra",1],
+["PDT","Pembangunan Desa","Prioritas penggunaan Dana Desa ditetapkan melalui…","Permendesa PDT yang terbit tiap tahun|Perda kabupaten|Perdes saja|Keputusan camat|Perbup masing-masing kabupaten",0],
+["DT","Pembangunan Desa","Status Indeks Desa Membangun (IDM) adalah…","Sangat Tertinggal, Tertinggal, Berkembang, Maju, Mandiri|Tertinggal, Berkembang, Mandiri|Pra-Madya, Madya, Utama|Rendah, Sedang, Tinggi|Maju dan Mandiri saja",0],
+["DT","Penataan Desa","Penataan Desa meliputi pembentukan, penghapusan, penggabungan, perubahan status, dan…","penetapan Desa Adat|pemilihan BPD|pengangkatan perangkat|pencairan Dana Desa|penyusunan APBDes",0],
+["T","Penataan Desa","Pedoman penetapan dan penegasan batas Desa diatur dalam…","Permendagri 45/2016|Permendagri 20/2018|Permendagri 110/2016|PP 11/2021|Permendesa 3/2015",0],
+["T","UU Desa","Peraturan pelaksana UU Desa yang terakhir diubah dengan PP 11/2019 adalah…","PP 43/2014|PP 60/2014|PP 11/2021|PP 7/2021|PP 47/2015",0],
+["T","UU Desa","Putusan MK No. 92/PUU-XXII/2024 menguji…","UU 3/2024|UU 23/2014|UU 25/1992|PP 11/2021|UU 12/2011",0],
+["PDT","KDKMP","Dasar percepatan pembentukan Koperasi Desa/Kelurahan Merah Putih adalah…","Inpres 9/2025|Permendagri 20/2018|PP 11/2021|UU 3/2024|PMK 15/2026",0],
+["PDT","KDKMP","Target jumlah KDKMP menurut Inpres 9/2025 adalah…","50.000|80.000|75.000|100.000|60.000",1],
+["PDT","KDKMP","Pembentukan KDKMP diawali dengan…","musyawarah desa khusus|rapat kecamatan|lelang barang|SK Bupati|seleksi manajer",0],
+["PDT","KDKMP","UU yang mengatur perkoperasian secara umum adalah…","UU 25/1992|UU 6/2014|UU 23/2014|UU 3/2024|UU 12/2011",0],
+["DT","KDKMP","Perpres tentang Tata Kelola Penyelenggaraan KDKMP adalah Perpres Nomor…","82 Tahun 2026|9 Tahun 2025|49 Tahun 2025|11 Tahun 2021|7 Tahun 2021",0],
+["DT","KDKMP","PMK 15/2026 mengatur tata cara penyaluran dana untuk…","pembangunan fisik gerai, pergudangan, dan kelengkapan KDKMP|gaji perangkat desa|BUM Desa|pinjaman perorangan|insentif desa",0],
+["DT","KDKMP","Anggota KDKMP adalah warga yang…","berdomisili di desa/kelurahan yang sama, dibuktikan KTP|berdomisili di kabupaten yang sama|menjabat perangkat desa|memiliki usaha|ditunjuk bupati",0],
+["T","KDKMP","PMK 49/2025 mengatur tentang…","tata cara pinjaman dalam rangka pendanaan KDKMP|pengelolaan keuangan desa|penyaluran Dana Desa tahunan|pengesahan koperasi|Indeks Desa Membangun",0],
+["T","KDKMP","Permenkop 9/2025 mengatur penyaluran dana bergulir kepada KDKMP melalui…","LPDB Koperasi|BUM Desa|Bank Indonesia|BPD|Bulog",0]
+];
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
+let S=null,iv=null,cb=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const clr=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
+const pool=l=>Q.map((q,i)=>i).filter(i=>Q[i][0].includes(l));
+function show(id){["start","exam","result"].forEach(s=>$("#"+s).hidden=s!==id);window.scrollTo(0,0)}
+function info(){const l=document.querySelector("input[name=lv]:checked").value,n=Math.min(TARGET,pool(l).length);
+$("#info").innerHTML="<li>Jumlah soal pada bank saat ini: <b>"+n+"</b> (target penuh: "+TARGET+" soal)</li><li>Waktu pengerjaan: <b>"+MIN+" menit</b></li><li>Jawaban benar bernilai 1, salah atau kosong bernilai 0 (nilai akhir skala 100)</li><li>Gunakan tombol Ragu-ragu untuk menandai soal yang ingin ditinjau ulang</li>"}
+function begin(){if(!$("#nm").value.trim()){$("#nm").focus();$("#nm").placeholder="Isi nama dulu";return}
+const l=document.querySelector("input[name=lv]:checked").value,ids=pool(l);
+for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+S={n:$("#nm").value.trim()||"Peserta",l,ids:ids.slice(0,TARGET),a:{},f:{},i:0,end:Date.now()+MIN*60000};save();start()}
+function start(){$("#who").textContent=S.n+" • "+LV[S.l];show("exam");render();clearInterval(iv);iv=setInterval(tick,1000);tick()}
+function tick(){const r=Math.max(0,S.end-Date.now()),s=Math.ceil(r/1000),t=$("#tm");
+t.textContent=pad(Math.floor(s/60))+":"+pad(s%60);t.classList.toggle("low",s<300);if(r<=0)finish()}
+function render(){const id=S.ids[S.i],q=Q[id];
+$("#qn").textContent="Soal "+(S.i+1)+" dari "+S.ids.length;$("#qc").textContent=q[1];$("#qt").textContent=q[2];
+$("#opts").innerHTML=q[3].split("|").map((o,k)=>'<button class="op'+(S.a[id]===k?" sel":"")+'" data-k="'+k+'"><b>'+"ABCDE"[k]+"</b><span>"+o+"</span></button>").join("");
+$("#fl").checked=!!S.f[id];$("#pv").disabled=S.i===0;$("#nx").disabled=S.i===S.ids.length-1;grid()}
+function grid(){$("#nums").innerHTML=S.ids.map((id,i)=>'<button data-i="'+i+'" class="'+(S.f[id]?"f":S.a[id]!==undefined?"a":"")+(i===S.i?" c":"")+'">'+(i+1)+"</button>").join("")}
+function go(i){S.i=i;save();render()}
+function ask(m,f){$("#dm").textContent=m;cb=f;$("#dg").showModal()}
+function finish(){if(!S)return;clearInterval(iv);clr();const rows={},rv=[];let ok=0,bl=0;
+S.ids.forEach((id,n)=>{const q=Q[id],a=S.a[id],c=a===q[4],o=q[3].split("|");rows[q[1]]=rows[q[1]]||[0,0];rows[q[1]][1]++;
+if(c){ok++;rows[q[1]][0]++}if(a===undefined)bl++;
+rv.push("<details><summary>"+(n+1)+". "+(c?'<span class="ok">Benar</span>':'<span class="bad">'+(a===undefined?"Kosong":"Salah")+"</span>")+" – "+q[2]+"</summary><p>Jawaban Anda: "+(a===undefined?"-":"ABCDE"[a]+". "+o[a])+"<br>Jawaban benar: <b>"+"ABCDE"[q[4]]+". "+o[q[4]]+"</b></p></details>")});
+const N=S.ids.length;$("#rwho").textContent=S.n+" • "+LV[S.l];$("#rsc").textContent=Math.round(ok/N*100);
+$("#rsm").innerHTML="Benar <b>"+ok+"</b> • Salah <b>"+(N-ok-bl)+"</b> • Kosong <b>"+bl+"</b> dari "+N+" soal";
+$("#rct").innerHTML="<tr><th>Kategori</th><th>Benar</th><th>Soal</th></tr>"+Object.keys(rows).map(k=>"<tr><td>"+k+"</td><td>"+rows[k][0]+"</td><td>"+rows[k][1]+"</td></tr>").join("");
+$("#rv").innerHTML=rv.join("");show("result");
+antre({id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),nama:S.n,jenjang:S.l,skor:Math.round(ok/N*100),benar:ok,salah:N-ok-bl,kosong:bl,total:N,durasi:Math.max(0,Math.min(MIN*60,Math.round((Date.now()-(S.end-MIN*60000))/1000))),kategori:rows});S=null}
+function antre(r){const k=KEY+"-antrean";try{const a=JSON.parse(localStorage.getItem(k))||[];a.push(r);localStorage.setItem(k,JSON.stringify(a.slice(-50)))}catch(e){}
+document.dispatchEvent(new CustomEvent("tryout:selesai",{detail:r.id}))}
+document.querySelectorAll("input[name=lv]").forEach(e=>e.onchange=info);info();
+$("#go").onclick=begin;$("#ag").onclick=()=>{show("start");chk()};
+$("#opts").onclick=e=>{const b=e.target.closest(".op");if(!b)return;S.a[S.ids[S.i]]=+b.dataset.k;save();render()};
+$("#nums").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
+$("#pv").onclick=()=>go(S.i-1);$("#nx").onclick=()=>go(S.i+1);
+$("#fl").onchange=e=>{S.f[S.ids[S.i]]=e.target.checked;save();grid()};
+$("#fin").onclick=()=>{const u=S.ids.filter(id=>S.a[id]===undefined).length;ask((u?"Masih ada "+u+" soal belum dijawab. ":"")+"Yakin ingin mengakhiri ujian?",finish)};
+$("#dn").onclick=()=>$("#dg").close();$("#dy").onclick=()=>{$("#dg").close();cb&&cb()};
+function chk(){const s=load();$("#rs").hidden=!(s&&s.end>Date.now())}
+$("#rs").onclick=()=>{S=load();if(S)start()};chk();
+</script>
+<script type="module" src="db.js"></script></body></html>
