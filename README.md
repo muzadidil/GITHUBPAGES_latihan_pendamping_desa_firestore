@@ -55,6 +55,12 @@ Soal ada di folder `soal/`. Satu baris per soal:
 - Jangan lebih dari 30 kategori (dibatasi `firestore.rules`).
 - Setelah mengubah soal, naikkan angka `?v=` pada `index.html` agar perangkat teman memuat versi baru.
 
+## Splash screen dan warna
+
+Logo animasi Laskar Bima Sakti tampil sekali setiap situs dibuka di tab baru (sekitar 3,5 detik; ketuk untuk melewati). Tidak tampil saat halaman dimuat ulang atau saat melanjutkan ujian. Sumbernya `splash_screen_laskar_bima_sakti.html`; SVG-nya ada di awal `index.html` dan gayanya di bagian akhir `style.css`.
+
+Warna situs mengikuti logo: kuning `#fcbc0a`, merah `#ed1c24`, biru `#168bd2`, hijau `#159b42`. Untuk teks dan tombol bertulisan putih dipakai rona yang sama tetapi sedikit lebih gelap (`--pri`, `--btn`, `--ok`, `--bad` di `style.css`) supaya kontrasnya minimal 4,5:1.
+
 ## Gambar
 
 `gambar.jpg` (1200×675) dipakai untuk banner dan pratinjau saat tautan dibagikan; `ikon-*.png` untuk ikon situs. Keduanya dibuat dari `gambar.png` (tidak diunggah karena 2 MB). WhatsApp dan Facebook menyimpan pratinjau lama beberapa waktu; untuk Facebook bisa disegarkan lewat Sharing Debugger.
