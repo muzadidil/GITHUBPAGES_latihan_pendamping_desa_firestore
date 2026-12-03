@@ -41,4 +41,5 @@ window.PESERTA = [
   ["36", "Abdul Aziz", "P"],
   ["37", "Khusnul Khotimah", "P"],
   ["38", "Andre Tabrani", "T"],
+  ["39", "Ahmad Shalihin", "T"],
 ];
