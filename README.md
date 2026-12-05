@@ -68,3 +68,12 @@ Warna situs mengikuti logo: kuning `#fcbc0a`, merah `#ed1c24`, biru `#168bd2`, h
 ## Sumber soal teknis
 
 UU 6/2014 dan UU 3/2024; PP 16/2026; PP 11/2021; Permendesa PDT 3/2025; Kepmendesa PDT 294/2025; Permendesa PDT 16/2025; dan pengetahuan umum. Soal disusun untuk latihan dan belum ditinjau ahli: bila ada kunci yang meragukan, cek naskah aslinya.
+
+## Soal bergaya tes tulis PLD/PD (`soal/desa-6.js`)
+
+104 soal teknis tambahan (65 untuk PLD, 100 untuk PD, 104 untuk TAPM) dengan gaya tes tulis PLD/PD tahun-tahun sebelumnya: pengertian, hak dan kewajiban, batas waktu, serta kasus pendampingan.
+
+- **Bukan salinan soal ujian resmi.** Soal ditulis ulang dari UU 6/2014 (diubah UU 3/2024), PP 43/2014, Permendagri 20/2018 (keuangan Desa), Permendagri 1/2016 (aset Desa), dan prinsip pendampingan. Kumpulan soal PLD 2021–2023 yang beredar di internet tidak dipakai karena kuncinya tidak bisa diperiksa, dan sebagian sudah usang (misalnya masa jabatan Kepala Desa 6 tahun; sekarang 8 tahun menurut UU 3/2024).
+- Memakai kategori yang sudah ada, jadi jumlah kategori tidak bertambah (batas `firestore.rules` 30).
+- Soal yang belum pernah dilihat di perangkat didahulukan, jadi soal ini akan muncul lebih dulu di ujian berikutnya.
+- Soal yang bertumpu pada pasal dan batas waktu (hari, bulan, jumlah masa jabatan) sebaiknya dicocokkan dengan naskah terbaru sebelum dijadikan pegangan.
