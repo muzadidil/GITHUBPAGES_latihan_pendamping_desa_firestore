@@ -62,7 +62,7 @@ const tanggal = (ms) => (ms ? new Date(ms).toLocaleString("id-ID", { day: "numer
 const urutNama = (a, b) => a.nama.localeCompare(b.nama, "id");
 
 // ---------- data ----------
-const SOAL = new Map(); // id soal (sidik teks) -> [jenjang, kategori, soal, "benar|pengecoh|..."]
+const SOAL = new Map(); // id soal (sidik teks) -> [jenjang, kategori, soal, "benar|pengecoh|...", pembahasan (opsional)]
 for (const q of window.SOAL || []) SOAL.set(sidik(q[2]), q);
 const PESERTA = (window.PESERTA || []).map(([id, nama, l]) => ({ id, nama, l }));
 const PESERTA_ID = new Map(PESERTA.map((p) => [p.id, p]));
@@ -325,10 +325,11 @@ function gambarSoal() {
   if (!dijawab) fb.replaceChildren();
   else if (a === 0) {
     fb.className = "fb ok";
-    fb.replaceChildren(h("b", { text: "Benar!" }), " Jawabanmu tepat.");
+    fb.replaceChildren(h("b", { text: "Benar!" }), " Jawabanmu tepat.", q[4] ? h("small", { class: "mut", text: " Pembahasan: " + q[4] }) : null);
   } else {
     fb.className = "fb bad";
-    fb.replaceChildren(h("b", { text: "Kurang tepat. " }), "Jawaban yang benar: ", h("b", { class: "benar-t", text: `${HURUF[S.o[id].indexOf(0)]}. ${teks[0]}` }));
+    fb.replaceChildren(h("b", { text: "Kurang tepat. " }), "Jawaban yang benar: ", h("b", { class: "benar-t", text: `${HURUF[S.o[id].indexOf(0)]}. ${teks[0]}` }),
+      q[4] ? h("small", { class: "mut", text: " Pembahasan: " + q[4] }) : null);
   }
   gambarStatus();
 }
@@ -474,7 +475,8 @@ function gambarPembahasan() {
     isi.push(h("details", {},
       h("summary", {}, h("span", { class: "tag " + (ok ? "ok" : "bad"), text: ok ? "Benar" : a === undefined ? "Kosong" : "Salah" }), `${n + 1}. ${q[2]}`),
       h("p", {}, "Jawabanmu: ", h("b", { text: a === undefined ? "tidak dijawab" : pilih(a) }), h("br"),
-        "Jawaban benar: ", h("b", { class: "benar-t", text: pilih(0) }), h("br"), h("small", { class: "mut", text: q[1] }))));
+        "Jawaban benar: ", h("b", { class: "benar-t", text: pilih(0) }), h("br"), h("small", { class: "mut", text: q[1] })),
+      q[4] ? h("p", { class: "mut", text: "Pembahasan: " + q[4] }) : null));
   });
   $("#h-bahas-n").textContent = `(${isi.length} soal)`;
   $("#h-bahas").replaceChildren(...(isi.length ? isi : [h("p", { class: "mut", text: "Semua jawaban benar. Mantap!" })]));

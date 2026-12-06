@@ -9,8 +9,8 @@ Situs: https://muzadidil.github.io/GITHUBPAGES_latihan_pendamping_desa_firestore
 
 1. Halaman pertama adalah **peringkat** per jenjang (PLD, PD, TAPM Kabupaten): nilai terbaik tiap peserta. Ketuk nama untuk melihat riwayatnya.
 2. **Mulai Try Out**: pilih jenjang, lalu pilih nama dari daftar (nama otomatis tersaring sesuai jenjang).
-3. Ujian **200 soal, 60 menit**. Setiap sesi soal diambil acak dari bank soal jenjang itu (Kemampuan Akademik 40, Wawasan Kebangsaan 40, Teknis Pendampingan 120), lalu urutan soal dan urutan pilihan jawabannya diacak. Soal yang belum pernah dilihat di perangkat itu didahulukan.
-4. Setiap jawaban **langsung dikoreksi**: benar ditandai hijau; jika salah, jawaban yang benar ditampilkan. Jawaban tidak bisa diubah.
+3. Ujian **200 soal, 60 menit** (Kemampuan Akademik 40, Wawasan Kebangsaan 40, Teknis Pendampingan 120). Bank soal tiap jenjang tepat 200 soal dengan komposisi yang sama, jadi setiap ujian memuat seluruh soal jenjang itu; yang diacak adalah urutan soal dan urutan pilihan jawabannya.
+4. Setiap jawaban **langsung dikoreksi**: benar ditandai hijau; jika salah, jawaban yang benar ditampilkan beserta pembahasan singkatnya (bila ada). Jawaban tidak bisa diubah.
 5. Hasil berisi nilai, nilai per materi, kategori yang perlu dipelajari, dan pembahasan.
 
 Sesi tersimpan di perangkat: jika halaman tertutup, ujian bisa dilanjutkan selama waktunya belum habis. Jika waktunya habis saat halaman tertutup, nilainya disimpan saat situs dibuka lagi.
@@ -45,12 +45,13 @@ Setelah mengubah `firestore.rules`: `firebase deploy --only firestore:rules --pr
 Soal ada di folder `soal/`. Satu baris per soal:
 
 ```js
-["PDT","Kategori","Teks soal","Jawaban benar|Pengecoh|Pengecoh|Pengecoh|Pengecoh"],
+["P","Kategori","Teks soal","Jawaban benar|Pengecoh|Pengecoh|Pengecoh","Pembahasan singkat (boleh dikosongkan)"],
 ```
 
-- **Pilihan pertama selalu jawaban benar.** Aplikasi yang mengacak posisinya.
+- **Pilihan pertama selalu jawaban benar.** Aplikasi yang mengacak posisinya. Soal memakai 4 pilihan.
+- **Kalimat soal harus unik di seluruh bank**, termasuk antar-jenjang. Aplikasi memakai kalimat soal sebagai id; dua soal berkalimat sama saling menimpa.
 - Jangan memakai pilihan seperti "semua benar" atau "A dan B benar", karena urutannya diacak.
-- Huruf pertama menandai jenjang: `P` = PLD, `D` = PD, `T` = TAPM. `PDT` berarti untuk semuanya.
+- Huruf pertama menandai jenjang: `P` = PLD, `D` = PD, `T` = TAPM. `DT` berarti dipakai PD dan TAPM sekaligus (satu baris saja, jangan disalin ke dua berkas).
 - Kategori berawalan `TKA ` atau `TWK ` masuk materi tersebut; selain itu masuk Teknis Pendampingan.
 - Jangan lebih dari 30 kategori (dibatasi `firestore.rules`).
 - Setelah mengubah soal, naikkan angka `?v=` pada `index.html` agar perangkat teman memuat versi baru.
@@ -65,15 +66,19 @@ Warna situs mengikuti logo: kuning `#fcbc0a`, merah `#ed1c24`, biru `#168bd2`, h
 
 `gambar.jpg` (1200×675) dipakai untuk banner dan pratinjau saat tautan dibagikan; `ikon-*.png` untuk ikon situs. Keduanya dibuat dari `gambar.png` (tidak diunggah karena 2 MB). WhatsApp dan Facebook menyimpan pratinjau lama beberapa waktu; untuk Facebook bisa disegarkan lewat Sharing Debugger.
 
-## Sumber soal teknis
+## Isi bank soal
 
-UU 6/2014 dan UU 3/2024; PP 16/2026; PP 11/2021; Permendesa PDT 3/2025; Kepmendesa PDT 294/2025; Permendesa PDT 16/2025; dan pengetahuan umum. Soal disusun untuk latihan dan belum ditinjau ahli: bila ada kunci yang meragukan, cek naskah aslinya.
+Tiap jenjang punya **200 soal** (40 TKA, 40 TWK, 120 teknis). Soal kiriman pengguna dan soal tambahan dipisah berkasnya:
 
-## Soal bergaya tes tulis PLD/PD (`soal/desa-6.js`)
+| Jenjang | Soal kiriman pengguna | Soal tambahan (sulit sekali) | Total |
+| --- | --- | --- | --- |
+| PLD | `soal/pld.js` (100: 30 TKA, 25 TWK, 45 teknis) | `soal/pld-sulit.js` (100: 10, 15, 75) | 200 |
+| PD | `soal/bersama-pd-tapm.js` (50) + `soal/pd.js` (50): 30 TKA, 20 TWK, 50 teknis | `soal/pd-sulit.js` (100: 10, 20, 70) | 200 |
+| TAPM Kabupaten | `soal/bersama-pd-tapm.js` (50) + `soal/tapm.js` (50): 30 TKA, 20 TWK, 50 teknis | `soal/tapm-sulit.js` (100: 10, 20, 70) | 200 |
 
-104 soal teknis tambahan (65 untuk PLD, 100 untuk PD, 104 untuk TAPM) dengan gaya tes tulis PLD/PD tahun-tahun sebelumnya: pengertian, hak dan kewajiban, batas waktu, serta kasus pendampingan.
-
-- **Bukan salinan soal ujian resmi.** Soal ditulis ulang dari UU 6/2014 (diubah UU 3/2024), PP 43/2014, Permendagri 20/2018 (keuangan Desa), Permendagri 1/2016 (aset Desa), dan prinsip pendampingan. Kumpulan soal PLD 2021–2023 yang beredar di internet tidak dipakai karena kuncinya tidak bisa diperiksa, dan sebagian sudah usang (misalnya masa jabatan Kepala Desa 6 tahun; sekarang 8 tahun menurut UU 3/2024).
-- Memakai kategori yang sudah ada, jadi jumlah kategori tidak bertambah (batas `firestore.rules` 30).
-- Soal yang belum pernah dilihat di perangkat didahulukan, jadi soal ini akan muncul lebih dulu di ujian berikutnya.
-- Soal yang bertumpu pada pasal dan batas waktu (hari, bulan, jumlah masa jabatan) sebaiknya dicocokkan dengan naskah terbaru sebelum dijadikan pegangan.
+- **50 soal kiriman pengguna sama persis untuk PD dan TAPM** (`bersama-pd-tapm.js`: 30 soal TKA dan 20 soal TWK). Soal tambahan ("sulit") berbeda untuk setiap jenjang dan tidak ada yang kembar antar-jenjang.
+- Soal kiriman pengguna berasal dari tiga berkas CAT (PLD, PD, TAPM Kabupaten), masing-masing 100 soal. Tiga kunci jawaban yang keliru diperbaiki saat dikonversi: `3x + 7 = 28` (x = 7), hari Senin + 17 hari (Kamis), dan 12 orang selesai 10 hari bila ditambah menjadi 15 orang (8 hari). Beberapa kategori yang salah letak juga dibetulkan; kalimat enam soal PLD diubah sedikit agar tidak kembar dengan soal PD/TAPM.
+- Soal tambahan ditulis sendiri untuk latihan, **bukan salinan soal ujian resmi**, dengan jenis pertanyaan yang sama seperti contoh (hitungan, logika, verbal, Pancasila, UUD dan hukum, NKRI dan sejarah, serta kasus pendampingan). Hitungan dan teka-teki logikanya sudah dicek dengan skrip; isi hukum dan kebijakan belum ditinjau ahli.
+- Dasar hukum yang dipakai: UU 6/2014 sebagaimana diubah UU 3/2024, PP 43/2014, Permendagri 20/2018 (keuangan Desa), Permendagri 1/2016 (aset Desa), PP 11/2021 (BUM Desa), UU 12/2011, UU 27/2022 (pelindungan data pribadi), UU 14/2008 (keterbukaan informasi), UU 12/2022 (TPKS), dan lainnya. **Batas waktu, besaran, dan nomor pasal sebaiknya dicocokkan dengan naskah terbaru sebelum dijadikan pegangan.**
+- Bank lama (soal TKA, TWK, dan teknis `desa-1` sampai `desa-6`) sudah dihapus. Masih ada di riwayat git, misalnya pada commit `f892a2a`.
+- Memakai 16 kategori (batas `firestore.rules` 30).
